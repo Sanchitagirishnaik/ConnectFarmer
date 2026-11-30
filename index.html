@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FarmConnect | Local Farmer Market</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Website Navigation -->
+    <header>
+        <h2>🌱 FarmConnect</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#marketplace">Marketplace</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button id="loginBtn">Login</button>
+    </header>
+
+    <!-- Main Home Section -->
+    <main>
+
+        
+
+<section id="home" style="text-align:center; padding:65px 25px; background:#eaf5e8;">
+
+    <h1 style="font-size:38px; color:#174d2b;">
+        Welcome to FarmConnect 🌾
+    </h1>
+
+    <h2 style="color:#287a3e;">
+        Fresh From Farms, Directly To You!
+    </h2>
+
+    <p style="font-size:17px; line-height:1.8; max-width:750px; margin:20px auto;">
+        FarmConnect brings farmers and customers together.
+        Discover fresh crops, compare prices, check availability
+        and connect directly with local farmers.
+    </p>
+
+    <div style="margin-top:30px;">
+        <h3 style="color:#174d2b;">🌱 Supporting Local Farmers</h3>
+        <h3 style="color:#174d2b;">🥬 Fresh Agricultural Products</h3>
+        <h3 style="color:#174d2b;">🤝 Direct Farmer-Customer Connection</h3>
+    </div>
+
+</section>
+>
+
+
+<!-- User Selection Section -->
+<section id="users">
+    <h2>Join FarmConnect</h2>
+
+    <p>Choose how you want to use our platform.</p>
+
+    <div class="user-container">
+
+        <!-- Farmer Card -->
+        <div class="user-card">
+            <h3>👨‍🌾 Farmer</h3>
+            <p>
+                Register as a farmer and share your
+                available crops, prices and location.
+            </p>
+           <button id="farmerBtn">Join as Farmer</button>
+        </div>
+
+        <!-- Customer Card -->
+        <div class="user-card">
+            <h3>🛒 Customer</h3>
+            <p>
+                Explore fresh crops, compare prices
+                and contact local farmers directly.
+            </p>
+            <button id="customerBtn">Join as Customer</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Registration Forms Section -->
+<section id="registration">
+
+    <div id="farmerForm" class="registration-form" hidden>
+        <h2>Farmer Registration</h2>
+
+        <form id="farmerRegister">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="Enter mobile number" required>
+
+            <label>Village / Location</label>
+            <input type="text" placeholder="Enter your village" required>
+
+            <label>Password</label>
+            <input type="password" placeholder="Create password" required>
+
+            <button type="submit">Register as Farmer</button>
+        </form>
+    </div>
+
+    <div id="customerForm" class="registration-form" hidden>
+        <h2>Customer Registration</h2>
+
+        <form id="customerRegister">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="Enter mobile number" required>
+
+            <label>Location</label>
+            <input type="text" placeholder="Enter your location" required>
+
+            <label>Password</label>
+            <input type="password" placeholder="Create password" required>
+
+            <button type="submit">Register as Customer</button>
+        </form>
+    </div>
+
+</section>
+
+
+        <!-- About Section -->
+
+<!-- Farmer Dashboard -->
+
+<section id="customerDashboard" hidden>
+    <h2>🛒 Customer Dashboard</h2>
+    <p id="customerWelcome">Welcome to FarmConnect!</p>
+    <div id="customerProfile">
+        <button id="customerLogout">Logout</button>
+    <h3>👤 My Profile</h3>
+    <p id="profileName"></p>
+    <p id="profileMobile"></p>
+    <p id="profileLocation"></p>
+</div>
+    <p>Welcome to FarmConnect! Find fresh crops directly from farmers.</p>
+
+    <div class="dashboard-container">
+        <h3>Explore Fresh Crops</h3>
+        <p>Visit our Marketplace to view available crops, prices and farmer contact details.</p>
+
+<button type="button" onclick="document.getElementById('marketplace').scrollIntoView({behavior:'smooth'});">
+    Browse Marketplace
+</button>
+    </div>
+
+
+<div id="orderForm" hidden>
+    <h3>🛒 Request a Crop</h3>
+
+    <form id="cropOrderForm">
+        <label>Crop Name</label>
+        <input type="text" id="orderCropName" readonly required>
+
+        <label>Quantity Required (KG)</label>
+        <input type="number" id="orderQuantity" min="1" required>
+
+        <button type="submit">Submit Request</button>
+    </form>
+</div>
+</section>
+
+<
+
+<section id="farmerDashboard" hidden>
+
+    
+
+    <h2>🌾 Farmer Dashboard</h2>
+
+    <p>Manage your crops and share them with customers.</p>
+
+    <div class="dashboard-container">
+
+        <h3>Add Your Crop</h3>
+
+        <form id="cropForm">
+
+            <label>Crop Name</label>
+            <input
+                type="text"
+                id="cropName"
+                placeholder="Example: Tomato"
+                required
+            >
+
+            <label>Price per KG (₹)</label>
+            <input
+                type="number"
+                id="cropPrice"
+                placeholder="Example: 25"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label>Available Quantity (KG)</label>
+            <input
+                type="number"
+                id="cropQuantity"
+                placeholder="Example: 100"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label>Farmer Location</label>
+            <input
+                type="text"
+                id="cropLocation"
+                placeholder="Enter your village"
+                required
+            >
+
+            <button type="submit">Add Crop</button>
+
+        </form>
+
+    </div>
+
+    <div id="farmerCropList">
+        <!-- Farmer crops will appear here -->
+    </div>
+
+<div id="farmerOrders">
+    <h3>📦 Customer Crop Requests</h3>
+    <div id="orderList">
+        <p>No customer requests yet.</p>
+    </div>
+</div>
+
+
+
+        <section id="about">
+            <h2>About Our Platform</h2>
+
+            <p>
+                FarmConnect connects local farmers
+                directly with customers by providing
+                crop availability, prices and contact
+                information.
+            </p>
+        </section>
+
+        <!-- Marketplace Section -->
+        <section id="marketplace">
+            <h2>Our Marketplace</h2>
+
+            <p>
+                Discover fresh agricultural products.
+            </p>
+<input
+    type="text"
+    id="cropSearch"
+    placeholder="🔍 Search crops..."
+>
+            <div id="cropList">
+                <!-- Crop products will appear here -->
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+
+            <p>Email: farmconnect@example.com</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 FarmConnect.
+            Supporting Local Farmers.
+        </p>
+    </footer>
+
+    <!-- Connect JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+ </html>
+
+<footer>
+    <h2>🌾 FarmConnect</h2>
+    <p>Fresh From Farms, Directly To You!</p>
+    <p>Connecting Farmers and Customers Directly.</p>
+    <p>© 2026 FarmConnect. All Rights Reserved.</p>
+</footer>
