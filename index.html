@@ -1,309 +1,449 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>FarmConnect | Local Farmer Market</title>
-
-    <!-- Connect CSS -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmConnect | Direct Farm-to-Home E-Commerce</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- Website Navigation -->
-    <header>
-        <h2>🌱 FarmConnect</h2>
-
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#marketplace">Marketplace</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-        <button id="loginBtn">Login</button>
-    </header>
-
-    <!-- Main Home Section -->
-    <main>
-
-        
-
-<section id="home" style="text-align:center; padding:65px 25px; background:#eaf5e8;">
-
-    <h1 style="font-size:38px; color:#174d2b;">
-        Welcome to FarmConnect 🌾
-    </h1>
-
-    <h2 style="color:#287a3e;">
-        Fresh From Farms, Directly To You!
-    </h2>
-
-    <p style="font-size:17px; line-height:1.8; max-width:750px; margin:20px auto;">
-        FarmConnect brings farmers and customers together.
-        Discover fresh crops, compare prices, check availability
-        and connect directly with local farmers.
-    </p>
-
-    <div style="margin-top:30px;">
-        <h3 style="color:#174d2b;">🌱 Supporting Local Farmers</h3>
-        <h3 style="color:#174d2b;">🥬 Fresh Agricultural Products</h3>
-        <h3 style="color:#174d2b;">🤝 Direct Farmer-Customer Connection</h3>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="brand" onclick="navigateTo('landing')">
+      <span class="logo-icon">🌱</span>
+      <span class="brand-name">FarmConnect</span>
     </div>
 
-</section>
->
+    <nav class="nav-links" id="mainNav">
+      <a href="#" onclick="navigateTo('landing'); return false;">Home & Info</a>
+      <a href="#" onclick="navigateTo('marketplace'); return false;">Marketplace</a>
+      <a href="#" id="navDashboardLink" class="hidden" onclick="openRoleDashboard(); return false;">My Dashboard</a>
+      <a href="#" id="navOrdersLink" class="hidden" onclick="navigateTo('orders'); return false;">Track Orders</a>
+    </nav>
 
+    <div class="nav-actions">
+      <!-- Guest Controls -->
+      <div id="guestActions" class="action-group">
+        <button class="btn btn-outline" onclick="openAuth('login')">Login</button>
+        <button class="btn btn-primary" onclick="openAuth('register')">Register</button>
+      </div>
 
-<!-- User Selection Section -->
-<section id="users">
-    <h2>Join FarmConnect</h2>
-
-    <p>Choose how you want to use our platform.</p>
-
-    <div class="user-container">
-
-        <!-- Farmer Card -->
-        <div class="user-card">
-            <h3>👨‍🌾 Farmer</h3>
-            <p>
-                Register as a farmer and share your
-                available crops, prices and location.
-            </p>
-           <button id="farmerBtn">Join as Farmer</button>
-        </div>
-
-        <!-- Customer Card -->
-        <div class="user-card">
-            <h3>🛒 Customer</h3>
-            <p>
-                Explore fresh crops, compare prices
-                and contact local farmers directly.
-            </p>
-            <button id="customerBtn">Join as Customer</button>
-        </div>
-
+      <!-- Logged-in Controls -->
+      <div id="userActions" class="action-group hidden">
+        <button id="cartNavBtn" class="btn btn-cart hidden" onclick="toggleCartDrawer()">
+          🛒 Cart (<span id="cartBadge">0</span>)
+        </button>
+        <span id="userPill" class="user-pill"></span>
+        <button class="btn btn-danger-outline" onclick="logoutUser()">Logout</button>
+      </div>
     </div>
-</section>
+  </header>
 
-<!-- Registration Forms Section -->
-<section id="registration">
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
 
-    <div id="farmerForm" class="registration-form" hidden>
-        <h2>Farmer Registration</h2>
-
-        <form id="farmerRegister">
-            <label>Full Name</label>
-            <input type="text" placeholder="Enter your name" required>
-
-            <label>Mobile Number</label>
-            <input type="tel" placeholder="Enter mobile number" required>
-
-            <label>Village / Location</label>
-            <input type="text" placeholder="Enter your village" required>
-
-            <label>Password</label>
-            <input type="password" placeholder="Create password" required>
-
-            <button type="submit">Register as Farmer</button>
-        </form>
-    </div>
-
-    <div id="customerForm" class="registration-form" hidden>
-        <h2>Customer Registration</h2>
-
-        <form id="customerRegister">
-            <label>Full Name</label>
-            <input type="text" placeholder="Enter your name" required>
-
-            <label>Mobile Number</label>
-            <input type="tel" placeholder="Enter mobile number" required>
-
-            <label>Location</label>
-            <input type="text" placeholder="Enter your location" required>
-
-            <label>Password</label>
-            <input type="password" placeholder="Create password" required>
-
-            <button type="submit">Register as Customer</button>
-        </form>
-    </div>
-
-</section>
-
-
-        <!-- About Section -->
-
-<!-- Farmer Dashboard -->
-
-<section id="customerDashboard" hidden>
-    <h2>🛒 Customer Dashboard</h2>
-    <p id="customerWelcome">Welcome to FarmConnect!</p>
-    <div id="customerProfile">
-        <button id="customerLogout">Logout</button>
-    <h3>👤 My Profile</h3>
-    <p id="profileName"></p>
-    <p id="profileMobile"></p>
-    <p id="profileLocation"></p>
-</div>
-    <p>Welcome to FarmConnect! Find fresh crops directly from farmers.</p>
-
-    <div class="dashboard-container">
-        <h3>Explore Fresh Crops</h3>
-        <p>Visit our Marketplace to view available crops, prices and farmer contact details.</p>
-
-<button type="button" onclick="document.getElementById('marketplace').scrollIntoView({behavior:'smooth'});">
-    Browse Marketplace
-</button>
-    </div>
-
-
-<div id="orderForm" hidden>
-    <h3>🛒 Request a Crop</h3>
-
-    <form id="cropOrderForm">
-        <label>Crop Name</label>
-        <input type="text" id="orderCropName" readonly required>
-
-        <label>Quantity Required (KG)</label>
-        <input type="number" id="orderQuantity" min="1" required>
-
-        <button type="submit">Submit Request</button>
-    </form>
-</div>
-</section>
-
-<
-
-<section id="farmerDashboard" hidden>
-
-    
-
-    <h2>🌾 Farmer Dashboard</h2>
-
-    <p>Manage your crops and share them with customers.</p>
-
-    <div class="dashboard-container">
-
-        <h3>Add Your Crop</h3>
-
-        <form id="cropForm">
-
-            <label>Crop Name</label>
-            <input
-                type="text"
-                id="cropName"
-                placeholder="Example: Tomato"
-                required
-            >
-
-            <label>Price per KG (₹)</label>
-            <input
-                type="number"
-                id="cropPrice"
-                placeholder="Example: 25"
-                min="0.01"
-                step="0.01"
-                required
-            >
-
-            <label>Available Quantity (KG)</label>
-            <input
-                type="number"
-                id="cropQuantity"
-                placeholder="Example: 100"
-                min="0.01"
-                step="0.01"
-                required
-            >
-
-            <label>Farmer Location</label>
-            <input
-                type="text"
-                id="cropLocation"
-                placeholder="Enter your village"
-                required
-            >
-
-            <button type="submit">Add Crop</button>
-
-        </form>
-
-    </div>
-
-    <div id="farmerCropList">
-        <!-- Farmer crops will appear here -->
-    </div>
-
-<div id="farmerOrders">
-    <h3>📦 Customer Crop Requests</h3>
-    <div id="orderList">
-        <p>No customer requests yet.</p>
-    </div>
-</div>
-
-
-
-        <section id="about">
-            <h2>About Our Platform</h2>
-
-            <p>
-                FarmConnect connects local farmers
-                directly with customers by providing
-                crop availability, prices and contact
-                information.
-            </p>
-        </section>
-
-        <!-- Marketplace Section -->
-        <section id="marketplace">
-            <h2>Our Marketplace</h2>
-
-            <p>
-                Discover fresh agricultural products.
-            </p>
-<input
-    type="text"
-    id="cropSearch"
-    placeholder="🔍 Search crops..."
->
-            <div id="cropList">
-                <!-- Crop products will appear here -->
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact">
-            <h2>Contact Us</h2>
-
-            <p>Email: farmconnect@example.com</p>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer>
+  <!-- ==================== 1. LANDING / PLATFORM DETAILS VIEW ==================== -->
+  <main id="view-landing" class="view-section">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="badge">100% Direct Farm-to-Doorstep Marketplace</span>
+        <h1>Fresh Harvests Straight From Local Farmers to Your Kitchen</h1>
         <p>
-            © 2026 FarmConnect.
-            Supporting Local Farmers.
+          No middlemen, no hidden markups. Farmers list daily fresh harvests with transparent pricing, 
+          and customers order directly with real-time order tracking from farm packing to doorstep delivery.
         </p>
-    </footer>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" onclick="openAuth('register')">Get Started (Register)</button>
+          <button class="btn btn-secondary btn-lg" onclick="openAuth('login')">Already Registered? Login</button>
+          <button class="btn btn-outline btn-lg" onclick="navigateTo('marketplace')">Browse Storefront</button>
+        </div>
 
-    <!-- Connect JavaScript -->
-    <script src="script.js"></script>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>Direct Pricing</strong>
+            <span>Fair ₹/kg rates set by farmers</span>
+          </div>
+          <div class="stat-box">
+            <strong>Role-Based Portals</strong>
+            <span>Dedicated Farmer & Customer Dashboards</span>
+          </div>
+          <div class="stat-box">
+            <strong>Live Order Tracking</strong>
+            <span>4-step fulfillment status updates</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-preview">
+          <img src="images/tomato.png" alt="Fresh Tomatoes">
+          <div class="preview-meta">
+            <span class="tag">Harvested Today</span>
+            <h4>Farm Fresh Organic Tomatoes</h4>
+            <p>₹30 / kg • Direct from Local Farm</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="how-it-works">
+      <h2>How FarmConnect Works</h2>
+      <p class="section-sub">A complete end-to-end agricultural e-commerce workflow</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Choose Your Role & Register</h3>
+          <p>Sign up as a <strong>Farmer</strong> to sell produce or as a <strong>Customer</strong> to shop fresh crops.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Login to Your Dashboard</h3>
+          <p>Log in with your mobile number and password to automatically open your personalized Farmer or Customer dashboard.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>List or Buy Crops</h3>
+          <p>Farmers add crops with stock & prices. Customers add items to cart, choose delivery address & payment method, and checkout.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Track Order Live</h3>
+          <p>Monitor every order across <em>Order Placed → Packed at Farm → Out for Delivery → Delivered</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="role-showcase">
+      <h2>Select How You Want to Join</h2>
+      <div class="role-cards">
+        <div class="role-box">
+          <div class="role-icon">👨‍🌾</div>
+          <h3>I am a Farmer</h3>
+          <ul>
+            <li>Add, edit stock, and manage crop listings</li>
+            <li>Set price per kg, category, and farm location</li>
+            <li>Receive customer orders & update delivery status</li>
+            <li>Track total earnings and kilograms sold</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="openAuth('register', 'farmer')">Register as Farmer</button>
+        </div>
+        <div class="role-box">
+          <div class="role-icon">🛒</div>
+          <h3>I am a Customer</h3>
+          <ul>
+            <li>Browse fresh crops with search and category filters</li>
+            <li>Add multiple crops to shopping cart & checkout</li>
+            <li>Track live order progress with Order ID</li>
+            <li>Direct WhatsApp contact with the farmer</li>
+          </ul>
+          <button class="btn btn-secondary btn-block" onclick="openAuth('register', 'customer')">Register as Customer</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 2. AUTHENTICATION VIEW (LOGIN & REGISTER) ==================== -->
+  <main id="view-auth" class="view-section hidden">
+    <div class="auth-wrapper">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+        <button id="tabRegister" class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginBox" class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="auth-sub">Login to access your Farmer or Customer dashboard</p>
+
+        <form id="loginForm">
+          <label>Select Account Role</label>
+          <div class="role-selector">
+            <label class="role-radio">
+              <input type="radio" name="loginRole" value="farmer" checked>
+              <span>👨‍🌾 Farmer</span>
+            </label>
+            <label class="role-radio">
+              <input type="radio" name="loginRole" value="customer">
+              <span>🛒 Customer</span>
+            </label>
+          </div>
+
+          <label for="loginMobile">Mobile Number</label>
+          <input type="tel" id="loginMobile" placeholder="Enter 10-digit mobile number" required>
+
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+          <button type="submit" class="btn btn-primary btn-block">Login to Dashboard</button>
+        </form>
+
+        <div class="demo-credentials">
+          <p><strong>Quick Demo Logins (Pre-loaded):</strong></p>
+          <div class="demo-btns">
+            <button type="button" class="btn-sm" onclick="fillDemoLogin('farmer')">Fill Demo Farmer</button>
+            <button type="button" class="btn-sm" onclick="fillDemoLogin('customer')">Fill Demo Customer</button>
+          </div>
+        </div>
+
+        <p class="auth-switch-text">
+          Don't have an account? <a href="#" onclick="switchAuthTab('register'); return false;">Register here</a>
+        </p>
+      </div>
+
+      <!-- REGISTRATION FORM -->
+      <div id="registerBox" class="auth-card hidden">
+        <h2>Create New Account</h2>
+        <p class="auth-sub">Choose your role below and register in seconds</p>
+
+        <form id="registerForm">
+          <label>Register As (Select Role)</label>
+          <div class="role-selector">
+            <label class="role-radio">
+              <input type="radio" name="regRole" value="farmer" checked onchange="toggleRegFields()">
+              <span>👨‍🌾 Farmer</span>
+            </label>
+            <label class="role-radio">
+              <input type="radio" name="regRole" value="customer" onchange="toggleRegFields()">
+              <span>🛒 Customer</span>
+            </label>
+          </div>
+
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g., Ramesh Naik" required>
+
+          <label for="regMobile">Mobile Number</label>
+          <input type="tel" id="regMobile" placeholder="e.g., 9876543210" pattern="[0-9]{10}" title="Enter 10-digit mobile number" required>
+
+          <label for="regLocation" id="regLocationLabel">Village / Farm Location</label>
+          <input type="text" id="regLocation" placeholder="e.g., Karwar, Karnataka" required>
+
+          <div id="farmerExtraField">
+            <label for="regFarmName">Farm Name (Optional)</label>
+            <input type="text" id="regFarmName" placeholder="e.g., Green Valley Organic Farm">
+          </div>
+
+          <label for="regPassword">Create Password</label>
+          <input type="password" id="regPassword" placeholder="Minimum 4 characters" minlength="4" required>
+
+          <button type="submit" class="btn btn-primary btn-block">Complete Registration & Go to Login</button>
+        </form>
+
+        <p class="auth-switch-text">
+          Already registered? <a href="#" onclick="switchAuthTab('login'); return false;">Login here</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 3. STOREFRONT / MARKETPLACE VIEW ==================== -->
+  <main id="view-marketplace" class="view-section hidden">
+    <div class="section-header-bar">
+      <div>
+        <h2>🛒 FarmConnect Fresh Marketplace</h2>
+        <p>Buy directly from verified local farmers at transparent farm-gate prices</p>
+      </div>
+      <div class="filter-controls">
+        <input type="text" id="marketSearch" placeholder="🔍 Search crop, farmer, or village..." oninput="renderMarketplace()">
+        <select id="marketCategory" onchange="renderMarketplace()">
+          <option value="all">All Categories</option>
+          <option value="Vegetables">Vegetables</option>
+          <option value="Fruits">Fruits</option>
+          <option value="Grains & Pulses">Grains & Pulses</option>
+          <option value="Spices & Herbs">Spices & Herbs</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="marketplaceGrid" class="product-grid"></div>
+  </main>
+
+  <!-- ==================== 4. FARMER DASHBOARD VIEW ==================== -->
+  <main id="view-farmer-dashboard" class="view-section hidden">
+    <div class="dashboard-banner farmer-banner">
+      <div>
+        <span class="role-badge">👨‍🌾 Farmer Portal</span>
+        <h2 id="farmerDashGreeting">Welcome, Farmer!</h2>
+        <p id="farmerDashMeta"></p>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <span class="kpi-label">Active Crops</span>
+          <strong id="kpiFarmerCrops">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Orders Received</span>
+          <strong id="kpiFarmerOrders">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Revenue</span>
+          <strong id="kpiFarmerRevenue">₹0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="farmer-grid">
+      <!-- Left: Add New Crop Form -->
+      <div class="panel-card">
+        <h3>➕ Add New Crop to Marketplace</h3>
+        <form id="addCropForm">
+          <label for="cropName">Crop Name</label>
+          <input type="text" id="cropName" placeholder="e.g., Tomato, Onion, Potato, Mango" required>
+
+          <label for="cropCategory">Category</label>
+          <select id="cropCategory" required>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Grains & Pulses">Grains & Pulses</option>
+            <option value="Spices & Herbs">Spices & Herbs</option>
+          </select>
+
+          <div class="form-row-2">
+            <div>
+              <label for="cropPrice">Price per KG (₹)</label>
+              <input type="number" id="cropPrice" min="1" step="0.5" placeholder="e.g., 30" required>
+            </div>
+            <div>
+              <label for="cropQty">Available Stock (KG)</label>
+              <input type="number" id="cropQty" min="1" step="1" placeholder="e.g., 100" required>
+            </div>
+          </div>
+
+          <label for="cropImageSelect">Select Crop Photo</label>
+          <select id="cropImageSelect">
+            <option value="auto">Auto-detect from Crop Name</option>
+            <option value="images/tomato.png">Tomato Photo</option>
+            <option value="images/onion.jpeg">Onion Photo</option>
+            <option value="images/potato.jpeg">Potato Photo</option>
+          </select>
+
+          <label for="cropDesc">Short Quality Note</label>
+          <input type="text" id="cropDesc" placeholder="e.g., Freshly harvested this morning, chemical-free">
+
+          <button type="submit" class="btn btn-primary btn-block">Publish Crop Listing</button>
+        </form>
+      </div>
+
+      <!-- Right: Farmer's Listed Inventory -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <h3>🌾 My Listed Crops</h3>
+          <span class="muted-text">Manage stock or remove listings</span>
+        </div>
+        <div id="farmerInventoryList" class="inventory-list"></div>
+      </div>
+    </div>
+
+    <!-- Bottom: Incoming Customer Orders & Status Management -->
+    <div class="panel-card mt-24">
+      <div class="panel-header">
+        <h3>📦 Customer Orders for Your Crops (Update Delivery Status)</h3>
+        <span class="muted-text">Updating status here updates the customer's live tracking page</span>
+      </div>
+      <div id="farmerOrdersContainer" class="orders-stack"></div>
+    </div>
+  </main>
+
+  <!-- ==================== 5. CUSTOMER DASHBOARD VIEW ==================== -->
+  <main id="view-customer-dashboard" class="view-section hidden">
+    <div class="dashboard-banner customer-banner">
+      <div>
+        <span class="role-badge">🛒 Customer Portal</span>
+        <h2 id="custDashGreeting">Welcome, Customer!</h2>
+        <p id="custDashMeta"></p>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <span class="kpi-label">Items in Cart</span>
+          <strong id="kpiCustCart">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Orders</span>
+          <strong id="kpiCustOrders">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Spent</span>
+          <strong id="kpiCustSpent">₹0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-bar">
+      <button class="btn btn-primary" onclick="navigateTo('marketplace')">🛍️ Shop Fresh Crops</button>
+      <button class="btn btn-secondary" onclick="toggleCartDrawer()">🛒 Open My Cart</button>
+      <button class="btn btn-outline" onclick="navigateTo('orders')">🚚 Track My Orders</button>
+    </div>
+
+    <div class="panel-card mt-24">
+      <div class="panel-header">
+        <h3>🚚 Recent Orders & Live Tracking</h3>
+        <button class="btn-sm" onclick="navigateTo('orders')">View Full Tracking Page →</button>
+      </div>
+      <div id="custDashboardOrders" class="orders-stack"></div>
+    </div>
+  </main>
+
+  <!-- ==================== 6. DEDICATED ORDER TRACKING PAGE ==================== -->
+  <main id="view-orders" class="view-section hidden">
+    <div class="section-header-bar">
+      <div>
+        <h2>🚚 Live Order Tracking Center</h2>
+        <p>Track every step of your farm-to-home delivery in real time</p>
+      </div>
+      <div class="track-search-box">
+        <input type="text" id="trackOrderIdInput" placeholder="Enter Order ID (e.g., FC-1001)" oninput="renderTrackingPage()">
+      </div>
+    </div>
+
+    <div id="trackingOrdersList" class="orders-stack"></div>
+  </main>
+
+  <!-- ==================== SLIDE-OVER SHOPPING CART & CHECKOUT DRAWER ==================== -->
+  <div id="cartOverlay" class="drawer-overlay hidden" onclick="toggleCartDrawer()"></div>
+  <aside id="cartDrawer" class="cart-drawer hidden">
+    <div class="drawer-header">
+      <h3>🛒 Your Farm Basket</h3>
+      <button class="close-btn" onclick="toggleCartDrawer()">✕</button>
+    </div>
+
+    <div id="cartItemsContainer" class="cart-items"></div>
+
+    <div id="checkoutSection" class="checkout-box hidden">
+      <div class="cart-summary">
+        <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div class="summary-row"><span>Farm Delivery Fee</span><span>₹20</span></div>
+        <div class="summary-row total"><span>Grand Total</span><span id="cartGrandTotal">₹0</span></div>
+      </div>
+
+      <form id="checkoutForm">
+        <h4>Delivery & Payment Details</h4>
+        <label for="checkoutAddress">Delivery Address</label>
+        <textarea id="checkoutAddress" rows="2" placeholder="House/Flat No, Street, Landmark, City" required></textarea>
+
+        <label for="checkoutPayment">Payment Method</label>
+        <select id="checkoutPayment" required>
+          <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+          <option value="UPI on Delivery (GPay / PhonePe)">UPI on Delivery (GPay / PhonePe)</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary btn-block">Place Order Now</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div>
+        <h3>🌱 FarmConnect</h3>
+        <p>Empowering local farmers and delivering fresh produce directly to homes.</p>
+      </div>
+      <div>
+        <p><strong>Support:</strong> farmconnect@example.com | +91 98765 43210</p>
+        <p>© 2026 FarmConnect E-Commerce Platform. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
- </html>
-
-<footer>
-    <h2>🌾 FarmConnect</h2>
-    <p>Fresh From Farms, Directly To You!</p>
-    <p>Connecting Farmers and Customers Directly.</p>
-    <p>© 2026 FarmConnect. All Rights Reserved.</p>
-</footer>
+</html>
