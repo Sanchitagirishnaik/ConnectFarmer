@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8e1"/>
+      <stop offset="100%" stop-color="#ffecb3"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg)"/>
+  <circle cx="340" cy="45" r="70" fill="#ffffff" fill-opacity="0.22"/>
+  <circle cx="55" cy="235" r="85" fill="#ffffff" fill-opacity="0.18"/>
+  <g filter="url(#sh)">
+        <ellipse cx="175" cy="148" rx="64" ry="44" transform="rotate(-12 175 148)" fill="#d7a86e"/>
+        <circle cx="150" cy="140" r="3" fill="#8d6e63"/>
+        <circle cx="195" cy="155" r="3.5" fill="#8d6e63"/>
+        <circle cx="172" cy="132" r="2.5" fill="#8d6e63"/>
+        <ellipse cx="238" cy="168" rx="48" ry="34" transform="rotate(18 238 168)" fill="#c69255"/>
+        <circle cx="230" cy="164" r="3" fill="#795548"/>
+        <circle cx="252" cy="174" r="2.5" fill="#795548"/>
+    </g>
+  <rect x="16" y="232" width="170" height="32" rx="16" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="101" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b4322" text-anchor="middle">Farm Potatoes</text>
+</svg>

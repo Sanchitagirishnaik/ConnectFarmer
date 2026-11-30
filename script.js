@@ -9,7 +9,51 @@ const ORDER_STAGES = [
   "Delivered"
 ];
 
-// 1. INITIAL SEED DATA (Runs once if localStorage is empty)
+let customUploadedImageData = null;
+
+// Smart keyword -> image mapper for all crops, vegetables, fruits, grains & spices
+function detectCropImage(name, selectedImg) {
+  if (selectedImg && selectedImg !== "auto") return selectedImg;
+  const n = (name || "").toLowerCase();
+
+  // Vegetables
+  if (n.includes("tomato")) return "images/tomato.svg";
+  if (n.includes("onion") || n.includes("pyaz")) return "images/onion.svg";
+  if (n.includes("potato") || n.includes("aloo")) return "images/potato.svg";
+  if (n.includes("carrot") || n.includes("gajar")) return "images/carrot.svg";
+  if (n.includes("brinjal") || n.includes("eggplant") || n.includes("baingan")) return "images/brinjal.svg";
+  if (n.includes("okra") || n.includes("lady finger") || n.includes("bhindi")) return "images/okra.svg";
+  if (n.includes("cauliflower") || n.includes("gobi")) return "images/cauliflower.svg";
+  if (n.includes("cabbage") || n.includes("patta")) return "images/cabbage.svg";
+  if (n.includes("spinach") || n.includes("palak") || n.includes("leaf") || n.includes("greens") || n.includes("methi")) return "images/spinach.svg";
+  if (n.includes("capsicum") || n.includes("pepper") || n.includes("shimla")) return "images/capsicum.svg";
+  if (n.includes("cucumber") || n.includes("kheera")) return "images/cucumber.svg";
+  if (n.includes("pumpkin") || n.includes("kaddu") || n.includes("gourd")) return "images/pumpkin.svg";
+
+  // Fruits
+  if (n.includes("mango") || n.includes("alphonso") || n.includes("aam")) return "images/mango.svg";
+  if (n.includes("banana") || n.includes("kela")) return "images/banana.svg";
+  if (n.includes("apple") || n.includes("seb")) return "images/apple.svg";
+  if (n.includes("grape") || n.includes("angoor")) return "images/grapes.svg";
+  if (n.includes("watermelon") || n.includes("melon") || n.includes("tarbooz")) return "images/watermelon.svg";
+  if (n.includes("papaya") || n.includes("papita")) return "images/papaya.svg";
+  if (n.includes("coconut") || n.includes("nariyal")) return "images/coconut.svg";
+
+  // Grains & Pulses
+  if (n.includes("rice") || n.includes("paddy") || n.includes("basmati") || n.includes("chawal")) return "images/rice.svg";
+  if (n.includes("wheat") || n.includes("gehu") || n.includes("atta")) return "images/wheat.svg";
+  if (n.includes("dal") || n.includes("pulse") || n.includes("lentil") || n.includes("moong") || n.includes("toor") || n.includes("gram")) return "images/pulses.svg";
+  if (n.includes("corn") || n.includes("maize") || n.includes("bhutta")) return "images/corn.svg";
+
+  // Spices & Herbs
+  if (n.includes("chilli") || n.includes("chili") || n.includes("mirch")) return "images/chilli.svg";
+  if (n.includes("turmeric") || n.includes("haldi") || n.includes("ginger") || n.includes("adrak")) return "images/turmeric.svg";
+  if (n.includes("coriander") || n.includes("dhania") || n.includes("mint") || n.includes("pudina")) return "images/coriander.svg";
+
+  return "images/tomato.svg";
+}
+
+// 1. INITIAL SEED DATA (Pre-loaded with 12 diverse crops & vegetables)
 function seedDefaultData() {
   if (!localStorage.getItem("fc_users")) {
     const defaultUsers = [
@@ -42,7 +86,7 @@ function seedDefaultData() {
         category: "Vegetables",
         price: 30,
         quantity: 120,
-        image: "images/tomato.png",
+        image: "images/tomato.svg",
         desc: "Vine-ripened, chemical-free farm tomatoes harvested today.",
         farmerId: "U-FARM-1",
         farmerName: "Ramesh Naik",
@@ -55,7 +99,7 @@ function seedDefaultData() {
         category: "Vegetables",
         price: 35,
         quantity: 200,
-        image: "images/onion.jpeg",
+        image: "images/onion.svg",
         desc: "Crisp, sun-cured red onions directly from harvest.",
         farmerId: "U-FARM-1",
         farmerName: "Ramesh Naik",
@@ -68,8 +112,125 @@ function seedDefaultData() {
         category: "Vegetables",
         price: 28,
         quantity: 150,
-        image: "images/potato.jpeg",
+        image: "images/potato.svg",
         desc: "Clean, graded soil-fresh potatoes ideal for daily cooking.",
+        farmerId: "U-FARM-1",
+        farmerName: "Ramesh Naik",
+        farmerMobile: "9876543210",
+        location: "Karwar, Karnataka"
+      },
+      {
+        id: "CROP-104",
+        name: "Sweet Ooty Carrots",
+        category: "Vegetables",
+        price: 45,
+        quantity: 80,
+        image: "images/carrot.svg",
+        desc: "Crunchy, bright orange carrots packed with natural sweetness.",
+        farmerId: "U-FARM-1",
+        farmerName: "Ramesh Naik",
+        farmerMobile: "9876543210",
+        location: "Karwar, Karnataka"
+      },
+      {
+        id: "CROP-105",
+        name: "Tender Purple Brinjal",
+        category: "Vegetables",
+        price: 32,
+        quantity: 95,
+        image: "images/brinjal.svg",
+        desc: "Glossy, seedless farm brinjals picked early morning.",
+        farmerId: "U-FARM-1",
+        farmerName: "Ramesh Naik",
+        farmerMobile: "9876543210",
+        location: "Karwar, Karnataka"
+      },
+      {
+        id: "CROP-106",
+        name: "Fresh Lady Finger (Bhindi)",
+        category: "Vegetables",
+        price: 38,
+        quantity: 70,
+        image: "images/okra.svg",
+        desc: "Soft, snap-fresh green okra grown without synthetic sprays.",
+        farmerId: "U-FARM-1",
+        farmerName: "Ramesh Naik",
+        farmerMobile: "9876543210",
+        location: "Karwar, Karnataka"
+      },
+      {
+        id: "CROP-107",
+        name: "Alphonso Mangoes (Hapus)",
+        category: "Fruits",
+        price: 140,
+        quantity: 60,
+        image: "images/mango.svg",
+        desc: "Naturally tree-ripened coastal Alphonso mangoes.",
+        farmerId: "U-FARM-1",
+        farmerName: "Ramesh Naik",
+        farmerMobile: "9876543210",
+        location: "Karwar, Karnataka"
+      },
+      {
+        id: "CROP-108",
+        name: "Yelakki Farm Bananas",
+        category: "Fruits",
+        price: 55,
+        quantity: 110,
+        image: "images/banana.svg",
+        desc: "Sweet, aromatic small bananas harvested fresh from orchard.",
+        farmerId: "U-FARM-1",
+        farmerName: "Ramesh Naik",
+        farmerMobile: "9876543210",
+        location: "Karwar, Karnataka"
+      },
+      {
+        id: "CROP-109",
+        name: "Coastal Tender Coconuts",
+        category: "Fruits",
+        price: 40,
+        quantity: 180,
+        image: "images/coconut.svg",
+        desc: "Freshly plucked coastal coconuts rich in sweet water & malai.",
+        farmerId: "U-FARM-1",
+        farmerName: "Ramesh Naik",
+        farmerMobile: "9876543210",
+        location: "Karwar, Karnataka"
+      },
+      {
+        id: "CROP-110",
+        name: "Unpolished Sona Masoori Rice",
+        category: "Grains & Pulses",
+        price: 62,
+        quantity: 300,
+        image: "images/rice.svg",
+        desc: "Aromatic, single-origin paddy milled directly at the farm.",
+        farmerId: "U-FARM-1",
+        farmerName: "Ramesh Naik",
+        farmerMobile: "9876543210",
+        location: "Karwar, Karnataka"
+      },
+      {
+        id: "CROP-111",
+        name: "Organic Toor Dal",
+        category: "Grains & Pulses",
+        price: 125,
+        quantity: 140,
+        image: "images/pulses.svg",
+        desc: "Unpolished, protein-rich farm pigeon peas.",
+        farmerId: "U-FARM-1",
+        farmerName: "Ramesh Naik",
+        farmerMobile: "9876543210",
+        location: "Karwar, Karnataka"
+      },
+      {
+        id: "CROP-112",
+        name: "Spicy Green & Red Chillies",
+        category: "Spices & Herbs",
+        price: 48,
+        quantity: 65,
+        image: "images/chilli.svg",
+        desc: "Hand-picked fiery farm chillies for everyday tadka & pickles.",
         farmerId: "U-FARM-1",
         farmerName: "Ramesh Naik",
         farmerMobile: "9876543210",
@@ -92,10 +253,10 @@ function seedDefaultData() {
         date: new Date().toLocaleDateString("en-IN"),
         items: [
           { cropId: "CROP-101", name: "Organic Red Tomatoes", qty: 3, price: 30, farmerId: "U-FARM-1", farmerName: "Ramesh Naik" },
-          { cropId: "CROP-102", name: "Fresh Nasik Red Onions", qty: 2, price: 35, farmerId: "U-FARM-1", farmerName: "Ramesh Naik" }
+          { cropId: "CROP-107", name: "Alphonso Mangoes (Hapus)", qty: 2, price: 140, farmerId: "U-FARM-1", farmerName: "Ramesh Naik" }
         ],
         deliveryFee: 20,
-        grandTotal: 180
+        grandTotal: 390
       }
     ];
     localStorage.setItem("fc_orders", JSON.stringify(sampleOrders));
@@ -309,12 +470,11 @@ function logoutUser() {
 }
 
 // 4. MARKETPLACE & ADD TO CART
-function detectCropImage(name, selectedImg) {
-  if (selectedImg && selectedImg !== "auto") return selectedImg;
-  const lower = name.toLowerCase();
-  if (lower.includes("onion")) return "images/onion.jpeg";
-  if (lower.includes("potato")) return "images/potato.jpeg";
-  return "images/tomato.png";
+function setMarketCategory(cat, btnEl) {
+  document.getElementById("marketCategory").value = cat;
+  document.querySelectorAll(".cat-pill").forEach((b) => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  renderMarketplace();
 }
 
 function renderMarketplace() {
@@ -323,11 +483,19 @@ function renderMarketplace() {
   const category = document.getElementById("marketCategory").value;
   const user = getCurrentUser();
 
+  // Sync pill active state if dropdown changed directly
+  document.querySelectorAll(".cat-pill").forEach((b) => {
+    const isAll = category === "all" && b.textContent.includes("All");
+    const isMatch = category !== "all" && b.textContent.includes(category);
+    b.classList.toggle("active", isAll || isMatch);
+  });
+
   const crops = getCrops().filter((c) => {
     const matchesSearch =
       c.name.toLowerCase().includes(search) ||
       c.farmerName.toLowerCase().includes(search) ||
-      c.location.toLowerCase().includes(search);
+      c.location.toLowerCase().includes(search) ||
+      c.category.toLowerCase().includes(search);
     const matchesCat = category === "all" || c.category === category;
     return matchesSearch && matchesCat;
   });
@@ -535,7 +703,34 @@ document.getElementById("checkoutForm").addEventListener("submit", function (e) 
   navigateTo("orders");
 });
 
-// 5. FARMER DASHBOARD
+// 5. FARMER DASHBOARD & CROP IMAGE PREVIEW
+function previewAutoCropImage() {
+  if (customUploadedImageData) return;
+  const name = document.getElementById("cropName").value;
+  const sel = document.getElementById("cropImageSelect").value;
+  document.getElementById("cropFormPreviewImg").src = detectCropImage(name, sel);
+}
+
+function previewCropSelection() {
+  customUploadedImageData = null;
+  document.getElementById("cropCustomFile").value = "";
+  const name = document.getElementById("cropName").value;
+  const sel = document.getElementById("cropImageSelect").value;
+  document.getElementById("cropFormPreviewImg").src = detectCropImage(name, sel);
+}
+
+function handleCustomCropUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    customUploadedImageData = e.target.result;
+    document.getElementById("cropFormPreviewImg").src = customUploadedImageData;
+    showToast("Custom farm photo attached!");
+  };
+  reader.readAsDataURL(file);
+}
+
 function renderFarmerDashboard() {
   const user = getCurrentUser();
   if (!user || user.role !== "farmer") return;
@@ -605,6 +800,8 @@ document.getElementById("addCropForm").addEventListener("submit", function (e) {
   const imageSel = document.getElementById("cropImageSelect").value;
   const desc = document.getElementById("cropDesc").value.trim();
 
+  const finalImage = customUploadedImageData || detectCropImage(name, imageSel);
+
   const crops = getCrops();
   crops.unshift({
     id: `CROP-${Date.now()}`,
@@ -612,7 +809,7 @@ document.getElementById("addCropForm").addEventListener("submit", function (e) {
     category,
     price,
     quantity,
-    image: detectCropImage(name, imageSel),
+    image: finalImage,
     desc: desc || "Fresh harvest directly from farm",
     farmerId: user.id,
     farmerName: user.name,
@@ -622,6 +819,8 @@ document.getElementById("addCropForm").addEventListener("submit", function (e) {
 
   saveCrops(crops);
   this.reset();
+  customUploadedImageData = null;
+  document.getElementById("cropFormPreviewImg").src = "images/tomato.svg";
   showToast(`${name} published to Marketplace!`);
   renderFarmerDashboard();
 });
